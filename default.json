@@ -25,6 +25,7 @@
   "automerge": false,
   "automergeStrategy": "squash",
   "platformAutomerge": false,
+  "minimumReleaseAgePackageManagerSync": true,
   "lockFileMaintenance": {
     "description": "Opened on the 1st, merged from the 2nd: a merge inside the opening window lets the next run in it open another PR. GitHub's auto-merge ignores automergeSchedule, and without updateNotScheduled Renovate leaves the PR alone after the 1st.",
     "enabled": true,
@@ -51,6 +52,12 @@
       "description": "A refreshed lock file has no release date, so its wait would never end.",
       "matchUpdateTypes": ["lockFileMaintenance"],
       "minimumReleaseAge": null
+    },
+    {
+      "description": "pnpm can check the age of every package itself while it refreshes the lock file. Renovate passes it on only with minimumReleaseAgePackageManagerSync.",
+      "matchManagers": ["npm"],
+      "matchUpdateTypes": ["lockFileMaintenance"],
+      "minimumReleaseAge": "3 days"
     },
     { "matchDatasources": ["npm"], "addLabels": ["javascript"] },
     { "matchDatasources": ["pypi"], "addLabels": ["python"] },
