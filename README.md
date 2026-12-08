@@ -33,7 +33,7 @@ Repos follow `main`. A change here reaches every repo on its next Renovate run, 
 | `monthly` | PRs open on the 1st and 2nd of the month, then nothing changes until the next window. |
 | `approve-merges` | Approving a non-major PR merges it once the required checks pass. |
 
-Outside the window, open PRs are neither updated nor rebased. Tick the rebase checkbox in a PR, or a checkbox on the Dependency Dashboard, to act on one anyway.
+Outside the window, open PRs are neither updated nor rebased. Tick the rebase checkbox in a PR, or a checkbox on the Dependency Dashboard, to act on one anyway. Lock file maintenance is the exception: from the 2nd, Renovate itself merges the PR once every check passes, and rebases it on a conflict.
 
 ## `approve-merges` prerequisites
 
